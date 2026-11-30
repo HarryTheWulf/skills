@@ -7,7 +7,7 @@ Personal [Claude Code](https://docs.claude.com/en/docs/claude-code) skills.
 | Skill | Description |
 | --- | --- |
 | [`prove-acceptance-criteria`](prove-acceptance-criteria/SKILL.md) | Prove each acceptance criterion on an issue against the checked-out branch, tick the proven ones on the tracker, report the proof. Invoke manually with `/prove-acceptance-criteria [issue number]`. |
-| [`tidy-history`](tidy-history/SKILL.md) | Rewrite a branch's commits so each change lands once, in its final form. Invoke manually with `/tidy-history [branch or issue]`. |
+| [`tidy-history`](tidy-history/SKILL.md) | Rewrite a branch's commits so each change lands once, in its final form. Invoke with `/tidy-history [branch or issue]`, or let Claude invoke it when a task fits. |
 
 ## Install
 

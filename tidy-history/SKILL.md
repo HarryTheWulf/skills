@@ -1,7 +1,6 @@
 ---
 name: tidy-history
 description: Rewrite a branch's commits so each change lands once, in its final form.
-disable-model-invocation: true
 argument-hint: "[branch or issue number; defaults to current branch]"
 ---
 
