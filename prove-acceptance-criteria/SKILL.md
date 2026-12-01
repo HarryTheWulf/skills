@@ -1,7 +1,6 @@
 ---
 name: prove-acceptance-criteria
 description: Prove each acceptance criterion on an issue against the checked-out branch, tick the proven ones on the tracker, report the proof.
-disable-model-invocation: true
 argument-hint: "[issue number]"
 ---
 
