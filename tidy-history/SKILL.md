@@ -1,10 +1,10 @@
 ---
 name: tidy-history
-description: Rewrite a branch's commits so each change lands once, in its final form.
+description: Rewrite a branch's commits so each change lands once, in its final form, in its own scoped commit.
 argument-hint: "[branch or issue number; defaults to current branch]"
 ---
 
-Tidy the branch's history so a reader sees each change land once, in its final form. Many commits are fine; churn is not.
+Tidy the branch's history so a reader sees each change land once, in its final form. Many commits are fine; churn is not. Each commit should be scoped to one change, so split a commit that mixes unrelated changes rather than leaving it bundled.
 
 ## 1. Find the range
 
@@ -23,14 +23,18 @@ For every commit in range read `git show --stat` and the diff. Group hunks by wh
 * **Rework**: modified more than once (`Add A`, `Tweak A`, `Fix A`) -> fold every later change into the earliest commit that introduces A.
 * **Revert pairs**: a commit and its revert -> drop both.
 * **Review fixups**: "apply the review", "address feedback" -> split by the commit each hunk corrects, fold each piece into it.
+* **Mixed**: one commit bundles separate changes (a feature plus an unrelated refactor, a rename, a config tweak) -> split into one commit per change, each reviewable and revertable on its own.
 * **Standalone**: a genuinely separate change -> keep.
 
-Done when: every commit in range is assigned to keep, fold-into-X, or drop, and every hunk of a split commit has a home.
+Folding still applies after splitting: each scoped change lands once, in its final form. Don't split for the sake of it; split when a reader would otherwise have to untangle two concerns in one diff. Order scoped commits so each builds on the last (e.g. refactor before the feature that needs it).
+
+Done when: every commit in range is assigned to keep, split, fold-into-X, or drop, and every hunk of a split commit has a home.
 
 ## 3. Rewrite
 
 * Prefer non-interactive rebase: `git commit --fixup=<sha>` per piece, then `GIT_SEQUENCE_EDITOR=: git rebase -i --autosquash <base>`. To split a commit, extract each piece as a patch and stage it with `git apply --cached` (interactive `git add -p` is unavailable).
 * Resolve conflicts towards the final state of `ORIG`.
+* Give each commit from a split its own subject; commit them in the order planned in step 2.
 * Reword surviving commits so each subject describes what that commit now does, following the repo's commit conventions (issue prefix, length).
 
 Done when: `git diff $ORIG HEAD` is empty. A non-empty diff means the rewrite changed the code: fix it before going on.
