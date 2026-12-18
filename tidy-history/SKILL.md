@@ -11,9 +11,9 @@ Tidy the branch's history so a reader sees each change land once, in its final f
 * Target: the argument (a branch, or issue `n` -> branch `n-*` / worktree `.claude/worktrees/n`), else the current branch.
 * Base: `git merge-base <target> origin/main` (fetch first).
 * Refuse if the target is `main`, or any commit in range is already on `origin/main`. Rewriting shared history needs the user's explicit go-ahead.
-* Working tree must be clean. Record `ORIG=$(git rev-parse HEAD)` and create a backup ref `backup/tidy-<branch>-<timestamp>`.
+* Working tree must be clean. Record `ORIG=$(git rev-parse HEAD)`. Make no backup branch or ref: `ORIG` and `git reflog` are enough to get the old history back.
 
-Done when: base, range and backup ref are known.
+Done when: base, range and `ORIG` are known.
 
 ## 2. Map the churn
 
@@ -42,5 +42,4 @@ Done when: `git diff $ORIG HEAD` is empty. A non-empty diff means the rewrite ch
 ## 4. Verify and hand back
 
 * Run the repo's lint and type check (or build) on the new tip; if there are errors, then run them on intermediate commits too if cheap.
-* Show the new `git log --oneline <base>..HEAD`.
-* Tell the user the backup ref name; delete it once they confirm.
+* Show the new `git log --oneline <base>..HEAD`, and give `ORIG` in case the old history is wanted back (`git reset --hard $ORIG`, or find it in `git reflog`).
